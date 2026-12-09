@@ -60,7 +60,7 @@ function total() {
   const r = +rate.value || 2750;
   document.getElementById('btot').textContent = (t / 1e6).toFixed(1) + ' M ₫';
   document.getElementById('bsek').textContent = fmt(t / r) + ' kr';
-  document.getElementById('b5').textContent = fmt(5 * t / r) + ' kr';
+  document.getElementById('b5').textContent = fmt(2 * t / r) + ' kr';
   store.set('rw-budget', { city: city.value, rate: rate.value, vals });
 }
 city.addEventListener('change', () => { vals = { ...PRESETS[city.value] }; render(); });
