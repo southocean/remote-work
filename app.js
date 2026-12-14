@@ -172,3 +172,10 @@ show(location.hash.slice(1), false);
   setInterval(load, 5 * 60 * 1000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 })();
+
+// Backpack photos are hot-linked; drop any that fail to load
+document.querySelectorAll('.gallery img').forEach(img => {
+  const drop = () => img.remove();
+  if (img.complete && img.naturalWidth === 0 && img.src) drop();
+  img.addEventListener('error', drop);
+});
